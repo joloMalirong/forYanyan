@@ -58,8 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = document.getElementById('typewriter');
     const openBtn = document.getElementById('open-surprise');
     const lines = [
-      'Happy National Girlfriend Day.',
-      "This may be a little unexpected...",
+      'Happy National Girlfriend Day, Yanyan my wifeyyy.',
+      "Murag uyab di raba HAHAHAHA",
       "But I wanted to make something just for you."
     ];
 
