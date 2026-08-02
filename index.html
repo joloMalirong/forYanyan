@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy National Girlfriend Day</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient particle canvas, sits behind everything -->
+  <canvas id="particles"></canvas>
+
+  <!-- Floating hearts layer -->
+  <div id="floating-hearts" aria-hidden="true"></div>
+
+  <!-- Music toggle, present throughout -->
+  <button id="music-toggle" class="music-toggle" aria-label="Toggle background music">
+    <svg viewBox="0 0 24 24" class="icon-note"><path d="M9 18V6l10-2v10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="16.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+  </button>
+  <audio id="bg-music" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ============ OPENING SCREEN ============ -->
+  <section id="opening" class="screen opening-screen">
+    <div class="glow-orb glow-orb--1"></div>
+    <div class="glow-orb glow-orb--2"></div>
+
+    <div class="opening-content">
+      <div class="heart-glow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="heart-icon"><path d="M12,21.35 L10.55,20.03 C5.4,15.36 2,12.28 2,8.5 C2,5.42 4.42,3 7.5,3 C9.24,3 10.91,3.81 12,5.09 C13.09,3.81 14.76,3 16.5,3 C19.58,3 22,5.42 22,8.5 C22,12.28 18.6,15.36 13.45,20.04 L12,21.35 Z"/></svg>
+      </div>
+
+      <p id="typewriter" class="typewriter-text" aria-live="polite"></p>
+
+      <button id="open-surprise" class="btn btn--primary btn--reveal" hidden>
+        Open My Little Surprise <span class="heart-inline">❤</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Fade to black transition layer -->
+  <div id="transition-veil" class="transition-veil"></div>
+
+  <!-- ============ MAIN EXPERIENCE ============ -->
+  <main id="main-content" class="main-content" hidden>
+
+    <!-- HERO -->
+    <section class="section hero-section reveal-parent">
+      <p class="eyebrow reveal-child">Happy National Girlfriend Day</p>
+      <h1 class="hero-title reveal-child">YANYAN my Wifeyy<br></h1>
+      <p class="hero-message reveal-child">
+        Kung maka greet murag uyab HAHAHAHA<br>
+        sensya if corny ra kaayo WAHAHAHA<br>
+        
+      </p>
+      <div class="scroll-cue reveal-child" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section class="section video-section reveal-parent">
+      <p class="section-label reveal-child">Try hard kaayo's Jolo <br> WAHAHAHAHA</p>
+      <h2 class="section-title reveal-child">A Message, Just for You</h2>
+
+      <div class="video-card reveal-child" id="video-card">
+        <div class="video-card__glow"></div>
+        <div class="video-frame" id="video-frame">
+          <video id="main-video" playsinline preload="metadata">
+            <source src="message.mp4" type="video/mp4">
+          </video>
+
+          <div class="video-poster" id="video-poster">
+            <button id="play-video" class="play-btn" aria-label="Play message">
+              <svg viewBox="0 0 24 24" class="play-icon"><polygon points="6,4 20,12 6,20"/></svg>
+            </button>
+            <span class="play-label">Play My Message</span>
+          </div>
+
+          <!-- Shown only if message.mp4 can't be found -->
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL MESSAGE -->
+    <section class="section letter-section reveal-parent" id="letter-section">
+      <p class="section-label reveal-child">From the heart</p>
+
+      <div class="letter-card">
+        <p class="letter-line reveal-child">Huyy pasensya sa tingog WAHAHAHAHAHHA</p>
+        <p class="letter-line reveal-child">I enjoy every conversation we have yanyan.</p>
+        <p class="letter-line reveal-child">I admire your smile, imong vibe, imong pagkamaldita, imong personality, and especially imong pagkakyuttt yiiieeks.</p>
+        <p class="letter-line reveal-child">Sorry na late ko'g greet nimo aning National Girlfriend Day.</p>
+        <p class="letter-line reveal-child">Pero diman taka girlfriend so okay ra WAHAHAHAHAHA.</p>
+        <p class="letter-line reveal-child">I hope today brings you happiness, laughter, and reasons to smile. Perting ngisi ana niya ron tungod sakong ka corny yiieeks.</p>
+        <p class="letter-line reveal-child">Thank you for being you.</p>
+        <p class="letter-signature reveal-child">— Jolo (imong bbloves) <span class="heart-inline">❤</span></p>
+      </div>
+    </section>
+
+    <!-- COMPLIMENT GENERATOR -->
+    <section class="section compliment-section reveal-parent">
+      <p class="section-label reveal-child">What I like about Yanyan hehe</p>
+      
+
+      <div class="compliment-card reveal-child" id="compliment-card">
+        <p id="compliment-text" class="compliment-text"></p>
+      </div>
+
+      <button id="compliment-btn" class="btn btn--secondary reveal-child">
+        Tap here bb
+      </button>
+    </section>
+
+    <!-- SURPRISE SECTION -->
+    <section class="section surprise-section reveal-parent" id="surprise-section">
+      <button id="surprise-btn" class="btn btn--ghost reveal-child">
+        One Last Thing...(tap here bb)
+      </button>
+
+      <div class="surprise-card" id="surprise-card" hidden>
+        <p class="surprise-line">Hello langgg, wako kabalo if asa ta padulong ani</p>
+        <p class="surprise-line">pero happy kayko nga nagkaila ta.</p>
+        <p class="surprise-line">I hope I can keep making you smile.</p>
+        <p class="surprise-line">mwuah mwuah</p>
+      </div>
+    </section>
+
+    <!-- ENDING -->
+    <section class="section ending-section reveal-parent" id="ending-section">
+      <div class="heart-glow heart-glow--large" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="heart-icon"><path d="M12,21.35 L10.55,20.03 C5.4,15.36 2,12.28 2,8.5 C2,5.42 4.42,3 7.5,3 C9.24,3 10.91,3.81 12,5.09 C13.09,3.81 14.76,3 16.5,3 C19.58,3 22,5.42 22,8.5 C22,12.28 18.6,15.36 13.45,20.04 L12,21.35 Z"/></svg>
+      </div>
+      <h2 class="ending-title reveal-child">Happy National Girlfriend Day <span class="heart-inline">❤</span></h2>
+      <p class="ending-sub reveal-child"></p>
+      <p class="ending-footnote reveal-child">Thank you always for making me smile my wifeey HAHAHA. Sorry na late huhu.</p>
+    </section>
+
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
